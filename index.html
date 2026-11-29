@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alicia Naruse</title>
+  <meta name="description" content="Alicia Naruse — events, community and operations. Based in Japan / the Tokyo area.">
+  <meta property="og:title" content="Alicia Naruse">
+  <meta property="og:description" content="Events, community and operations. Based in Japan / the Tokyo area.">
+  <meta property="og:url" content="https://alicianaruse.github.io/alicianaruse/">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --ink: #1c1917;
+      --muted: #5e574e;
+      --line: #d8d0c6;
+      --link: #1c1917;
+      --link-underline: #b9a48c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Georgia, serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-color: var(--link-underline);
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    main {
+      width: min(40rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 4.5rem 0 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    p.kicker {
+      margin: 0 0 0.45rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 2.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    h2 {
+      margin: 2.4rem 0 0.9rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    p { margin: 0 0 1rem; }
+
+    .about p:last-child { margin-bottom: 0; }
+
+    ul.work {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul.work li {
+      border-top: 1px solid var(--line);
+      padding: 1rem 0 1.05rem;
+    }
+
+    ul.work li:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    ul.work .title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    ul.work p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .contact {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .contact span {
+      color: var(--line);
+      padding: 0 0.55rem;
+    }
+
+    @media (max-width: 520px) {
+      html { font-size: 17px; }
+      main { padding-top: 3rem; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Japan / Tokyo area</p>
+      <h1>Alicia Naruse</h1>
+      <p class="lede">Events, community and operations.</p>
+    </header>
+
+    <section class="about" aria-label="About">
+      <p>I currently work in community and events at a major crypto exchange, planning in-person and online events and using data to measure what works.</p>
+      <p>Before that I was in operations at Concurrent C, the team behind Suilend, a DeFi lending protocol on Sui, and Save Finance (formerly Solend). I also ran our social channels there.</p>
+      <p>I build with AI tools — Claude, Codex, Cursor and ChatGPT — and use them to ship small, usable tools for my own work. Earlier I spent about 12 years as an industrial designer, including about seven years as CEO of 7OCEANS, a family furniture company, with more than 100 hotel projects.</p>
+      <p>English, Mandarin, and Japanese (~N3, studying N2).</p>
+    </section>
+
+    <h2>Selected work</h2>
+    <ul class="work">
+      <li>
+        <div class="title"><a href="kotoba-ledger/">Kotoba Ledger</a></div>
+        <p>A Japanese business-vocabulary study app I built. 104 words, with audio, review, and progress saved in the browser.</p>
+      </li>
+      <li>
+        <div class="title"><a href="https://alicianaruse.github.io/event-ops-toolkit/calculator/">Event Ops Toolkit</a></div>
+        <p>AI prompt templates, scorecards and an ROI calculator for planning events and reporting what converts. Sample figures are fictional. <a href="https://github.com/alicianaruse/event-ops-toolkit">Source</a></p>
+      </li>
+      <li>
+        <div class="title"><a href="https://alicianaruse.github.io/marketplace-ops-dashboard/">Marketplace Ops Dashboard</a></div>
+        <p>An operations dashboard for a fictional voice-productions marketplace: quality, turnaround, capacity and pricing, with auto-suggested actions.</p>
+      </li>
+      <li>
+        <div class="title"><a href="https://alicianaruse.github.io/weight-tracker/">Weight Tracker</a></div>
+        <p>A private-by-default weight tracker, with trend charts, a goal line, and CSV import/export. Data stays in the browser.</p>
+      </li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p class="contact">
+      <a href="https://www.linkedin.com/in/aliciapeas">LinkedIn</a><span>·</span><a href="https://x.com/aliciapeas">X</a>
+    </p>
+  </main>
+</body>
+</html>

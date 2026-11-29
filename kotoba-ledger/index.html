@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kotoba Ledger</title>
+<meta name="description" content="Kotoba Ledger: learn a few Japanese words a day for crypto, events, regulation and business keigo, with audio, examples and spaced review.">
+<meta property="og:title" content="Kotoba Ledger 言葉台帳">
+<meta property="og:description" content="Daily Japanese vocabulary for crypto, events, regulation and business keigo, with audio and spaced review.">
+<meta name="theme-color" content="#2B3A8C">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* Layout: one narrow column like a pocket ledger; sticky tab bar; one word card at a time with a stamp when the day is done */
+:root{
+  --paper:#F3F4F7; --surface:#FFFFFF; --ink:#1A2140; --muted:#5B6383; --line:#DCE0EA;
+  --indigo:#2B3A8C; --indigo-soft:#E6E9F7; --gold:#946A12; --gold-soft:#F5EBD2;
+  --good:#24774F; --good-soft:#DDF1E6; --again:#AE4234; --again-soft:#F8E1DD; --seal:#B5352A;
+  --f-jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1222; --surface:#161B30; --ink:#E7E9F3; --muted:#9AA2C0; --line:#2A3152;
+  --indigo:#93A2F2; --indigo-soft:#222A4D; --gold:#E3B95C; --gold-soft:#33291A;
+  --good:#5EC79B; --good-soft:#173527; --again:#EC8676; --again-soft:#3A1E1A; --seal:#E5604E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1222; --surface:#161B30; --ink:#E7E9F3; --muted:#9AA2C0; --line:#2A3152;
+  --indigo:#93A2F2; --indigo-soft:#222A4D; --gold:#E3B95C; --gold-soft:#33291A;
+  --good:#5EC79B; --good-soft:#173527; --again:#EC8676; --again-soft:#3A1E1A; --seal:#E5604E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 8px;flex-wrap:wrap}
+.brand h1{margin:0;font-family:var(--f-jp);font-weight:900;font-size:20px;letter-spacing:.01em;display:flex;align-items:baseline;gap:8px}
+.brand h1 small{font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.stats{display:flex;gap:14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:600;font-size:14px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:500 14px var(--f-body);padding:10px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+nav.tabs button[aria-selected="true"]{color:var(--indigo);border-bottom-color:var(--indigo)}
+nav.tabs .badge{background:var(--gold-soft);color:var(--gold);border-radius:999px;font-size:11px;padding:0 7px;font-weight:600}
+main{padding-block:20px 60px}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* Today */
+.dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dayhead h2{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dayhead .date{font-family:var(--f-jp);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none}
+.goal{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:5px 12px;cursor:pointer;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--indigo);color:var(--surface)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.chip-w{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;color:var(--ink);min-width:0}
+.chip-w .jp{font-family:var(--f-jp);font-weight:700;font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip-w .st{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.chip-w .st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line)}
+.chip-w.done .st::before{background:var(--good)}
+.chip-w.active{border-color:var(--indigo);box-shadow:0 0 0 1px var(--indigo)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--indigo-soft);color:var(--indigo)}
+.tag.reg{background:var(--gold-soft);color:var(--gold)}
+.word{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.word ruby{font-family:var(--f-jp);font-weight:900;font-size:clamp(30px,8vw,46px);line-height:1.15;ruby-position:over}
+.word rt{font-size:.34em;font-weight:500;color:var(--muted);letter-spacing:.05em}
+.word .plain{font-family:var(--f-jp);font-weight:900;font-size:clamp(30px,8vw,46px);line-height:1.15;overflow-wrap:anywhere}
+.romaji{font-family:var(--f-mono);color:var(--muted);font-size:14px;margin-top:6px}
+.meaning{font-size:19px;font-weight:600;margin:12px 0 4px;text-wrap:balance}
+.audio-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--indigo)}
+.btn.primary{background:var(--indigo);color:var(--surface);border-color:var(--indigo)}
+.btn.good{background:var(--good);border-color:var(--good);color:var(--surface)}
+.btn.again{color:var(--again);border-color:var(--again)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg{width:16px;height:16px;flex:none}
+.section-l{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}
+.context{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.example{border-left:3px solid var(--gold);padding:2px 0 2px 14px}
+.example .jp{font-family:var(--f-jp);font-size:18px;font-weight:500;line-height:1.7}
+.example .en{color:var(--muted);font-size:14px}
+.say{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:18px}
+.say-l{display:flex;align-items:center;gap:12px}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);display:block}
+.dots i.on{background:var(--gold)}
+.say p{margin:0;font-size:13px;color:var(--muted)}
+.nav-row{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
+
+.stamp{position:absolute;top:18px;right:18px;width:76px;height:76px;border:3px solid var(--seal);border-radius:50%;color:var(--seal);display:grid;place-items:center;font-family:var(--f-jp);font-weight:900;font-size:26px;transform:rotate(-12deg);opacity:.85;pointer-events:none}
+.stamp small{display:block;font-size:9px;letter-spacing:.1em;font-family:var(--f-mono);font-weight:500;margin-top:-4px}
+.done-banner{display:flex;gap:14px;align-items:center;background:var(--good-soft);color:var(--good);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:500;font-size:14px;flex-wrap:wrap}
+.done-banner .btn{margin-left:auto}
+
+/* Review */
+.rev-q{font-size:21px;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.hint{color:var(--muted);font-size:14px}
+.reveal{margin-top:18px;border-top:1px dashed var(--line);padding-top:18px}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.progressbar{height:4px;background:var(--line);border-radius:4px;margin-bottom:14px;overflow:hidden}
+.progressbar span{display:block;height:100%;background:var(--indigo);transition:width .3s}
+.empty{text-align:center;padding:36px 18px}
+.empty .big{font-family:var(--f-jp);font-size:44px;font-weight:900;color:var(--gold)}
+.empty h3{margin:6px 0;font-size:18px}
+.empty p{color:var(--muted);margin:0 auto 16px;max-width:42ch}
+
+/* Library */
+.lib-tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.search{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px var(--f-body)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--indigo);color:var(--indigo);background:var(--indigo-soft)}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.row{border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:none;border:0;padding:12px 16px;cursor:pointer;color:var(--ink)}
+.row .jp{font-family:var(--f-jp);font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.row .jp span{font-family:var(--f-body);font-weight:400;font-size:12.5px;color:var(--muted);margin-left:8px}
+.row .en{grid-column:1;font-size:13.5px;color:var(--muted)}
+.row .mk{grid-row:1/3;grid-column:2;font-size:11px;font-weight:600;color:var(--good);letter-spacing:.05em;text-transform:uppercase}
+.row .detail{padding:0 16px 16px}
+.count{font-size:13px;color:var(--muted);margin:0 0 8px}
+
+/* Progress */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;font-family:var(--f-body)}
+.kpi .l{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.cats{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cat-row .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:8px}
+.cat-row .t span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--paper);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--indigo);border-radius:6px}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}
+.cal i{aspect-ratio:1;border-radius:4px;background:var(--line);display:block;max-width:100%}
+.cal i.on{background:var(--gold)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+.voice-warn{background:var(--again-soft);color:var(--again);border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+.linkbtn{background:none;border:0;color:var(--indigo);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@keyframes stampin{from{transform:rotate(-12deg) scale(1.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:.85}}
+.stamp.new{animation:stampin .35s ease-out}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>言葉台帳 <small>Kotoba Ledger</small></h1>
+      <div class="stats">
+        <span><b id="s-streak">0</b> day streak</span>
+        <span><b id="s-learned">0</b>/<span id="s-total">0</span> learned</span>
+        <span id="s-sync" hidden></span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-today" data-view="today">Today</button>
+      <button role="tab" id="tab-review" data-view="review">Review <span class="badge" id="due-badge" hidden>0</span></button>
+      <button role="tab" id="tab-library" data-view="library">Word list</button>
+      <button role="tab" id="tab-progress" data-view="progress">Progress</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const CATS = {
+  mk:{name:"Events & Marketing", jp:"イベント・マーケ"},
+  ex:{name:"Exchange & Trading", jp:"取引所"},
+  kg:{name:"Business Keigo", jp:"ビジネス敬語"},
+  bc:{name:"Blockchain Tech", jp:"ブロックチェーン"},
+  rg:{name:"Regulation", jp:"規制・法務"}
+};
+// cat | word | reading | romaji | meaning | register | when to use | example JP | example EN
+const RAW = `
+ex|暗号資産|あんごうしさん|angō shisan|crypto asset(s)|Formal|The legal term in Japan since 2020. Use it in press releases, decks, and anything legal or compliance will review. At work, say this instead of 仮想通貨.|当社は暗号資産の取引サービスを提供しております。|We provide crypto asset trading services.
+ex|仮想通貨|かそうつうか|kasō tsūka|virtual currency|Everyday|The older term most people still say in conversation and type into search. Fine for casual talk or SEO copy, but official materials use 暗号資産.|一般の方には「仮想通貨」という言葉の方が伝わりやすいです。|"Virtual currency" is easier for the general public to understand.
+ex|取引所|とりひきじょ|torihikijo|exchange (order-book market)|Industry|Where users trade with each other. In Japan it is always contrasted with 販売所, where you trade with the company.|取引所では、ユーザー同士が直接売買します。|On the exchange, users buy and sell directly with each other.
+ex|販売所|はんばいじょ|hanbaijo|broker-style sales desk|Industry|You buy from or sell to the company at its quoted price. A Japan-specific setup in most exchange apps. Easier for beginners, but the spread is wider.|初心者の方は販売所から始めることが多いです。|Beginners often start with the sales desk.
+ex|暗号資産交換業者|あんごうしさんこうかんぎょうしゃ|angō shisan kōkan gyōsha|registered crypto-asset exchange provider|Formal|The legal status every exchange in Japan must hold. Shows up in footers, disclaimers, and partner conversations.|弊社は金融庁に登録された暗号資産交換業者です。|We are a crypto-asset exchange provider registered with the FSA.
+ex|銘柄|めいがら|meigara|coin / listed asset|Industry|A specific asset you can trade, used for stocks too. 取扱銘柄 means "supported coins".|取扱銘柄は今後も拡充していく予定です。|We plan to keep adding more supported coins.
+ex|上場|じょうじょう|jōjō|listing|Industry|A coin being listed on an exchange (or a company on a stock market). Japanese exchanges often say 取扱開始 in announcements.|新規上場のお知らせは公式サイトで発表いたします。|We will announce new listings on our official website.
+ex|取扱開始|とりあつかいかいし|toriatsukai kaishi|start of support for a coin|Formal|The standard polite phrase in Japanese exchange announcements when a new coin becomes available.|本日より、新たに2銘柄の取扱いを開始いたしました。|Starting today, we support two new coins.
+ex|現物取引|げんぶつとりひき|genbutsu torihiki|spot trading|Industry|Buying and selling the actual asset. The main product for most retail users in Japan.|まずは現物取引の画面をご案内します。|Let me first walk you through the spot trading screen.
+ex|先物取引|さきものとりひき|sakimono torihiki|futures trading|Industry|Contracts on future prices. Tightly regulated for retail users in Japan, so marketing around it needs extra care.|先物取引はリスクが高いため、十分にご注意ください。|Futures trading is high risk, so please be careful.
+ex|レバレッジ|レバレッジ|rebarejji|leverage|Industry|Japan caps retail crypto leverage at 2x. Never promote high leverage in Japan-facing events or copy.|国内ではレバレッジは最大2倍までと定められています。|In Japan, leverage is capped at 2x.
+ex|指値注文|さしねちゅうもん|sashine chūmon|limit order|Industry|An order at a price you choose. Comes up in product demos and beginner seminars.|指値注文なら、希望の価格で売買できます。|With a limit order, you can trade at the price you want.
+ex|成行注文|なりゆきちゅうもん|nariyuki chūmon|market order|Industry|Executes right away at the current price. 成り行き also means "how things turn out" in everyday speech.|急いでいる場合は成行注文が便利です。|If you're in a hurry, a market order is convenient.
+ex|出来高|できだか|dekidaka|trading volume|Industry|Standard in market reports, dashboards, and post-campaign results.|キャンペーン期間中、出来高が前月比で30%増加しました。|During the campaign, trading volume rose 30% month over month.
+ex|流動性|りゅうどうせい|ryūdōsei|liquidity|Industry|A core selling point for a global exchange: deep liquidity and tight spreads.|グローバルな流動性が当社の強みです。|Global liquidity is our strength.
+ex|手数料|てすうりょう|tesūryō|fee(s)|Everyday|Trading, deposit, or withdrawal fees. 手数料無料 (zero fees) is one of the most common campaign hooks.|期間中は取引手数料が無料になります。|Trading fees are free during the campaign period.
+ex|入金・出金|にゅうきん・しゅっきん|nyūkin / shukkin|deposit / withdrawal|Everyday|Usually for yen. For crypto, apps often say 送金 (send) and 受取 (receive) instead.|日本円の入金は銀行振込で行えます。|You can deposit yen by bank transfer.
+ex|送金|そうきん|sōkin|sending / transfer|Everyday|Sending crypto or money to another address or person. Common in security reminders.|送金先アドレスは必ず二重に確認してください。|Always double-check the destination address.
+ex|時価総額|じかそうがく|jika sōgaku|market capitalization|Industry|Used to rank coins, as in 時価総額ランキング.|ビットコインは時価総額で最大の暗号資産です。|Bitcoin is the largest crypto asset by market cap.
+ex|価格変動|かかくへんどう|kakaku hendō|price volatility|Formal|Appears in every risk disclaimer. People in the industry also say ボラティリティ.|暗号資産は価格変動が大きいことにご留意ください。|Please note that crypto assets can swing sharply in price.
+ex|積立|つみたて|tsumitate|recurring buy (dollar-cost averaging)|Everyday|A big theme in Japanese personal finance thanks to NISA. A strong hook for beginner campaigns and seminars.|毎月1,000円から暗号資産の積立が始められます。|You can start a recurring crypto buy from ¥1,000 a month.
+ex|損益|そんえき|son'eki|profit and loss|Industry|Trading screens and tax talk. 含み益 is an unrealized gain, 含み損 an unrealized loss.|アプリで損益をリアルタイムに確認できます。|You can check your P&L in real time in the app.
+ex|強気相場・弱気相場|つよきそうば・よわきそうば|tsuyoki sōba / yowaki sōba|bull market / bear market|Industry|People in the industry also just say ブル and ベア.|弱気相場でもユーザーとの接点を絶やさないことが大切です。|Even in a bear market, it's important to keep engaging users.
+ex|半減期|はんげんき|hangenki|halving|Industry|Bitcoin's block reward halving. A natural hook for events and content.|半減期に合わせたオンラインセミナーを企画しています。|We're planning an online seminar timed to the halving.
+ex|ステーキング|ステーキング|sutēkingu|staking|Industry|Earning rewards by locking up assets. In Japanese marketing, avoid anything that sounds like guaranteed returns.|ステーキングの報酬は保証されたものではありません。|Staking rewards are not guaranteed.
+bc|ブロックチェーン|ブロックチェーン|burokku chēn|blockchain|Everyday|Hold the long vowel at the end: chē-n, not chen.|ブロックチェーン技術は金融以外にも活用されています。|Blockchain technology is used beyond finance too.
+bc|分散型台帳|ぶんさんがただいちょう|bunsangata daichō|distributed ledger|Formal|The formal way to describe blockchain. Good for explaining it to executives or officials.|ブロックチェーンは分散型台帳技術の一種です。|Blockchain is a type of distributed ledger technology.
+bc|分散型|ぶんさんがた|bunsangata|decentralized|Industry|Used in 分散型取引所 (DEX) and 分散型金融 (DeFi). The opposite is 中央集権型.|分散型金融はDeFiとも呼ばれます。|Decentralized finance is also called DeFi.
+bc|中央集権型|ちゅうおうしゅうけんがた|chūō shūkengata|centralized|Industry|中央集権型取引所 means CEX. A neutral technical term, not negative.|当社は中央集権型の取引所にあたります。|We are a centralized exchange.
+bc|秘密鍵|ひみつかぎ|himitsu kagi|private key|Everyday|A core word in security education for users.|秘密鍵は誰にも教えないでください。|Never share your private key with anyone.
+bc|公開鍵|こうかいかぎ|kōkai kagi|public key|Industry|The pair to 秘密鍵.|アドレスは公開鍵から生成されます。|An address is generated from a public key.
+bc|ウォレット|ウォレット|woretto|wallet|Everyday|コールドウォレット is offline, ホットウォレット is online. Japanese rules require most customer crypto to sit in cold wallets, which is a common trust message.|お客様の資産の大部分はコールドウォレットで管理しています。|Most customer assets are held in cold wallets.
+bc|マイニング|マイニング|mainingu|mining|Industry|The kanji 採掘 (さいくつ) shows up in formal writing.|マイニングには大量の電力が必要です。|Mining needs a lot of electricity.
+bc|改ざん|かいざん|kaizan|tampering|Formal|Usually in 改ざんが困難 (hard to tamper with), the classic blockchain selling point.|ブロックチェーンはデータの改ざんが極めて困難です。|Data on a blockchain is extremely hard to tamper with.
+bc|透明性|とうめいせい|tōmeisei|transparency|Formal|A brand value word. Often paired with 信頼性 (reliability).|透明性の高い運営を心がけています。|We are committed to transparent operations.
+bc|スマートコントラクト|スマートコントラクト|sumāto kontorakuto|smart contract|Industry|For non-tech audiences, explain it as 自動で実行される契約 (a contract that runs itself).|スマートコントラクトは条件を満たすと自動で実行されます。|A smart contract runs automatically when its conditions are met.
+bc|ガス代|ガスだい|gasu-dai|gas fee|Industry|Casual industry word for network fees. The formal version is ネットワーク手数料.|混雑時はガス代が高くなることがあります。|Gas fees can rise when the network is congested.
+bc|ステーブルコイン|ステーブルコイン|sutēburu koin|stablecoin|Industry|Japan has its own legal framework for these, and they are a hot topic at conferences.|ステーブルコインは法定通貨と価値が連動しています。|A stablecoin's value is pegged to a fiat currency.
+bc|法定通貨|ほうていつうか|hōtei tsūka|fiat currency|Formal|Used when contrasting crypto with yen or dollars.|法定通貨から暗号資産への交換が簡単にできます。|You can easily exchange fiat for crypto.
+bc|非代替性トークン|ひだいたいせいトークン|hi-daitaisei tōkun|non-fungible token (NFT)|Formal|The official term. Most people just say エヌエフティー.|イベント参加者に記念NFTを配布しました。|We gave commemorative NFTs to event attendees.
+bc|発行|はっこう|hakkō|issuance|Everyday|Issuing tokens, cards, or coupons. 発行上限 means max supply.|ビットコインの発行上限は2,100万枚です。|Bitcoin's maximum supply is 21 million coins.
+bc|承認|しょうにん|shōnin|confirmation / approval|Everyday|For transactions (取引の承認) and also for internal sign-off on a plan.|送金の承認には数分かかる場合があります。|A transfer may take a few minutes to confirm.
+bc|相互運用性|そうごうんようせい|sōgo un'yōsei|interoperability|Industry|Cross-chain topics, partnerships, and conference panels.|チェーン間の相互運用性が今後の課題です。|Interoperability between chains is the next challenge.
+bc|二段階認証|にだんかいにんしょう|nidankai ninshō|two-factor authentication|Everyday|In every security campaign and onboarding flow.|安全のため、二段階認証の設定をお願いいたします。|For your security, please set up two-factor authentication.
+rg|金融庁|きんゆうちょう|Kin'yūchō|Financial Services Agency (FSA)|Formal|Japan's financial regulator. You will hear it constantly.|金融庁のガイドラインに沿って運営しております。|We operate in line with FSA guidelines.
+rg|規制|きせい|kisei|regulation|Formal|規制当局 means regulators, 規制強化 means tighter rules.|日本は暗号資産の規制が世界でも厳しい国の一つです。|Japan has some of the strictest crypto rules in the world.
+rg|法令遵守|ほうれいじゅんしゅ|hōrei junshu|legal compliance|Formal|More formal than コンプライアンス. Used in corporate statements.|法令遵守を最優先に事業を行っています。|We run our business with legal compliance as the top priority.
+rg|本人確認|ほんにんかくにん|honnin kakunin|identity verification (KYC)|Everyday|Required to open an account. A step in every onboarding flow and a common drop-off point in campaigns.|口座開設には本人確認が必要です。|Identity verification is required to open an account.
+rg|分別管理|ぶんべつかんり|bunbetsu kanri|segregation of customer assets|Formal|Legal requirement to keep customer assets separate from company money. A key trust message.|お客様の資産は当社の資産と分別管理しています。|Customer assets are kept separate from company assets.
+rg|利用者保護|りようしゃほご|riyōsha hogo|user protection|Formal|A core idea in Japanese crypto law and messaging.|利用者保護の観点から、取扱銘柄を慎重に審査しています。|To protect users, we review coins carefully before listing them.
+rg|審査|しんさ|shinsa|review / screening|Everyday|Listing review, ad review (広告審査), account review. Every piece of marketing copy goes through 審査.|このバナーは法務の審査が通ってから公開します。|We'll publish this banner after it passes legal review.
+rg|自主規制団体|じしゅきせいだんたい|jishu kisei dantai|self-regulatory organization|Formal|In crypto this means JVCEA, whose advertising rules every exchange must follow.|広告表現は自主規制団体の規則に従う必要があります。|Ad copy has to follow the self-regulatory organization's rules.
+rg|資金決済法|しきんけっさいほう|Shikin Kessai Hō|Payment Services Act|Formal|The main law covering crypto exchanges in Japan.|暗号資産交換業は資金決済法に基づいて登録されます。|Crypto exchanges are registered under the Payment Services Act.
+rg|景品表示法|けいひんひょうじほう|Keihin Hyōji Hō|Act against Misleading Representations and Premiums|Formal|Limits prize values and misleading claims in campaigns. Essential for events and giveaways. Usually shortened to 景表法 (けいひょうほう).|プレゼント企画は景品表示法の上限を確認してから進めましょう。|Let's check the legal prize limits before moving ahead with the giveaway.
+rg|誇大広告|こだいこうこく|kodai kōkoku|exaggerated / misleading advertising|Formal|What to avoid. Phrases like 必ず儲かる (guaranteed profit) are off limits.|「必ず儲かる」といった表現は誇大広告にあたります。|Phrases like "guaranteed profit" count as misleading advertising.
+rg|注意喚起|ちゅういかんき|chūi kanki|warning / caution notice|Formal|Scam warnings and phishing alerts sent to users.|当社を装った詐欺サイトについて注意喚起を行いました。|We issued a warning about scam sites pretending to be us.
+rg|資金洗浄|しきんせんじょう|shikin senjō|money laundering|Formal|Also マネーロンダリング or マネロン. 資金洗浄対策 means AML measures.|資金洗浄対策の一環として、取引を監視しています。|We monitor transactions as part of our AML measures.
+rg|確定申告|かくていしんこく|kakutei shinkoku|tax return filing|Everyday|A popular content and seminar theme every February and March.|確定申告の時期に合わせて税金セミナーを開催します。|We'll hold a tax seminar timed to tax-filing season.
+rg|雑所得|ざつしょとく|zatsu shotoku|miscellaneous income|Formal|The tax category for most individual crypto gains in Japan. Explain it in seminars, but don't give tax advice in marketing.|暗号資産の利益は原則として雑所得に分類されます。|Crypto profits are generally classed as miscellaneous income.
+rg|重要事項|じゅうようじこう|jūyō jikō|key disclosures|Formal|Risk explanation pages. Ads and event materials usually need to point to them.|お取引の前に重要事項をご確認ください。|Please read the key disclosures before trading.
+mk|集客|しゅうきゃく|shūkyaku|drawing a crowd / attracting customers|Internal|The core word in event marketing. 集客力 means pulling power.|SNSでの集客が今回のイベント成功の鍵です。|Pulling people in through social media is the key to this event.
+mk|来場者|らいじょうしゃ|raijōsha|in-person attendees|Everyday|来場者数 is attendance. For online events, say 参加者 or 視聴者.|来場者数は前回の1.5倍となりました。|Attendance was 1.5 times the last event.
+mk|登壇|とうだん|tōdan|speaking on stage|Formal|登壇者 means speaker. ご登壇いただく is the polite way to say a guest will speak.|当日は業界の専門家の皆様にご登壇いただきます。|Industry experts will speak on the day.
+mk|主催|しゅさい|shusai|host / organizer|Formal|主催者 is the organizer, 共催 is co-host.|本イベントは弊社主催で開催いたします。|This event is hosted by our company.
+mk|協賛|きょうさん|kyōsan|sponsorship|Formal|協賛企業 means sponsor companies. スポンサー works too.|今回は5社にご協賛いただきました。|Five companies sponsored us this time.
+mk|後援|こうえん|kōen|official backing / endorsement|Formal|Usually from an organization or government body, typically without money involved.|地元自治体の後援を受けて開催しました。|We held it with the backing of the local government.
+mk|出展|しゅってん|shutten|exhibiting (having a booth)|Everyday|出展ブース, 出展者. Big Web3 conferences in Japan are full of 出展 talk.|来月の展示会にブースを出展します。|We'll have a booth at next month's exhibition.
+mk|会場|かいじょう|kaijō|venue|Everyday|会場設営 is venue setup, 会場費 is venue cost.|会場の下見は来週火曜日に予定しています。|The venue walkthrough is set for next Tuesday.
+mk|告知|こくち|kokuchi|announcement / promotion|Everyday|告知開始 means start promoting, 事前告知 means advance notice.|イベントの告知は1か月前から始めましょう。|Let's start promoting the event a month ahead.
+mk|認知度|にんちど|ninchido|awareness|Internal|ブランド認知度 means brand awareness.|若年層での認知度向上が今期の目標です。|Raising awareness among young people is this term's goal.
+mk|施策|しさく|shisaku|initiative / tactic|Internal|A very common business word for campaigns and tactics.|来期のマーケティング施策をまとめました。|I've put together next term's marketing initiatives.
+mk|費用対効果|ひようたいこうか|hiyō tai kōka|cost-effectiveness (ROI)|Internal|Managers ask this about every event. Have numbers ready.|このイベントの費用対効果を数字で示してください。|Please show this event's cost-effectiveness in numbers.
+mk|口座開設|こうざかいせつ|kōza kaisetsu|account opening|Everyday|The main conversion goal for exchange campaigns and events.|イベント経由の口座開設数を計測します。|We'll track how many accounts are opened through the event.
+mk|新規獲得|しんきかくとく|shinki kakutoku|new customer acquisition|Internal|新規ユーザー獲得 is new user acquisition, 獲得単価 is CPA.|新規獲得の単価を下げる方法を検討しています。|We're looking at ways to lower the cost per acquisition.
+mk|特典|とくてん|tokuten|perk / bonus|Everyday|来場者特典 is an attendee gift. Prize values must follow the Premiums Act.|来場者特典としてオリジナルグッズをご用意しました。|We've prepared original merch as an attendee gift.
+mk|抽選|ちゅうせん|chūsen|prize draw|Everyday|抽選で〇名様に means "to N winners by draw", a standard campaign phrase.|抽選で100名様にプレゼントが当たります。|100 people will win a prize in the draw.
+mk|懇親会|こんしんかい|konshinkai|networking reception|Formal|Common after conferences. Expect drinks and lots of 名刺交換.|セッション終了後、懇親会を予定しております。|A networking reception is planned after the sessions.
+mk|名刺交換|めいしこうかん|meishi kōkan|exchanging business cards|Everyday|Offer your card with both hands, text facing the other person, and receive theirs the same way.|懇親会で多くの方と名刺交換ができました。|I exchanged cards with lots of people at the reception.
+mk|段取り|だんどり|dandori|arrangements / logistics|Internal|段取りがいい means well organized, real praise on an events team.|当日の段取りを確認させてください。|Let me confirm the arrangements for the day.
+mk|進行表|しんこうひょう|shinkōhyō|run of show|Internal|The minute-by-minute event schedule. Also called タイムテーブル.|進行表を最新版に更新しました。|I've updated the run of show to the latest version.
+mk|運営|うんえい|un'ei|running / operations|Everyday|イベント運営, コミュニティ運営, 運営スタッフ. A great word for your résumé.|コミュニティ運営の経験があります。|I have experience running communities.
+mk|振り返り|ふりかえり|furikaeri|retrospective / post-event review|Internal|Teams hold one after every event to share results and lessons.|イベントの振り返りミーティングを金曜日に行います。|We'll hold the event retrospective on Friday.
+mk|取材|しゅざい|shuzai|press coverage / interview|Formal|取材を受ける means to be interviewed, 取材依頼 is an interview request.|業界メディアから取材依頼をいただきました。|We got an interview request from industry media.
+mk|媒体|ばいたい|baitai|media outlet / channel|Internal|Where ads or articles run. 掲載媒体 means publishing outlets.|どの媒体に広告を出すか検討中です。|We're deciding which outlets to advertise in.
+mk|拡散|かくさん|kakusan|spreading the word / going viral|Everyday|SNSで拡散する. The core of follow-and-repost campaigns.|フォロー&リポストで拡散にご協力ください。|Please help spread the word by following and reposting.
+mk|提携|ていけい|teikei|partnership / tie-up|Formal|業務提携 is a business partnership.|地元企業と提携してイベントを開催しました。|We partnered with a local company to run the event.
+mk|企画|きかく|kikaku|plan / proposal|Everyday|企画書 is a proposal document, 企画する is to plan.|新しいイベントの企画書を作成しました。|I wrote a proposal for a new event.
+mk|動員数|どういんすう|dōinsū|total turnout|Internal|Total people brought in, often counting online and offline together.|オンラインと合わせて動員数は3,000人を超えました。|Including online, turnout passed 3,000 people.
+kg|お世話になっております|おせわになっております|osewa ni natte orimasu|standard business greeting|Formal|The opening line for every external email and phone call. Roughly "thank you for your continued support".|お世話になっております。〇〇株式会社の佐藤です。|Thank you for your continued support. This is Sato from ○○ Inc.
+kg|承知いたしました|しょうちいたしました|shōchi itashimashita|understood / certainly|Formal|More polite than 了解しました, which you should avoid with managers and clients.|承知いたしました。本日中に対応いたします。|Understood. I'll take care of it today.
+kg|恐れ入りますが|おそれいりますが|osoreirimasu ga|sorry to trouble you, but…|Formal|Softens any request to a client or senior person.|恐れ入りますが、資料をご送付いただけますでしょうか。|Sorry to trouble you, but could you send us the materials?
+kg|ご検討のほどよろしくお願いいたします|ごけんとうのほどよろしくおねがいいたします|go-kentō no hodo yoroshiku onegai itashimasu|we kindly ask for your consideration|Formal|The closing line for proposals and sponsorship pitches.|協賛プランをお送りしますので、ご検討のほどよろしくお願いいたします。|We're sending our sponsorship plan and kindly ask for your consideration.
+kg|弊社・御社|へいしゃ・おんしゃ|heisha / onsha|our company (humble) / your company|Formal|御社 is for speaking. In emails and documents, write 貴社 (きしゃ).|弊社のイベントに御社もぜひご参加ください。|We'd love your company to join our event.
+kg|打ち合わせ|うちあわせ|uchiawase|meeting / working session|Everyday|The everyday word for meetings with clients or your team. 会議 sounds more formal.|来週、協賛企業様との打ち合わせがあります。|Next week we have a meeting with a sponsor.
+kg|共有させていただきます|きょうゆうさせていただきます|kyōyū sasete itadakimasu|let me share|Formal|Say it before you share your screen or send a file.|それでは、画面を共有させていただきます。|Now, let me share my screen.
+kg|念のため|ねんのため|nen no tame|just to be sure|Everyday|A polite way to double-check without sounding doubtful.|念のため、集合時間を再送いたします。|Just to be sure, I'm resending the meeting time.
+kg|確認いたします|かくにんいたします|kakunin itashimasu|I will check|Formal|The humble form of 確認します. Use it when you don't know the answer yet.|担当者に確認いたしますので、少々お待ちください。|I'll check with the person in charge, so please wait a moment.
+kg|先方|せんぽう|senpō|the other party (client or partner)|Internal|For talking about the client within your team. Don't use it to their face.|先方から修正の依頼が来ています。|The client has sent a revision request.
+kg|稟議|りんぎ|ringi|internal approval request|Internal|The formal process for budget sign-off. Event budgets usually need one.|イベント予算の稟議を上げました。|I submitted the approval request for the event budget.
+kg|根回し|ねまわし|nemawashi|laying the groundwork|Internal|Talking to stakeholders one by one before a formal decision.|会議の前に関係部署へ根回しをしておきます。|I'll talk to the related teams before the meeting.
+kg|ご足労いただき|ごそくろういただき|go-sokurō itadaki|thank you for coming all this way|Formal|For greeting guests, speakers, or partners who travelled to you.|本日はお忙しい中ご足労いただき、ありがとうございます。|Thank you for taking the time to come today.
+kg|志望動機|しぼうどうき|shibō dōki|reason for applying|Formal|You will be asked this in your interview. Prepare a clear answer in Japanese.|御社を志望した理由は、日本の暗号資産市場の成長に貢献したいからです。|I applied because I want to contribute to the growth of Japan's crypto market.
+kg|貢献|こうけん|kōken|contribution|Formal|A strong interview word. Pair it with what you will do.|イベントを通じてブランドの認知度向上に貢献したいです。|I want to help raise brand awareness through events.
+kg|前向きに検討します|まえむきにけんとうします|maemuki ni kentō shimasu|we'll consider it positively|Formal|Can be sincere or a soft no, so read the tone and follow up.|ご提案いただいた内容は、前向きに検討いたします。|We'll give your proposal positive consideration.
+`;
+const WORDS = RAW.trim().split("\n").map((l,i)=>{
+  const [cat,word,kana,romaji,en,reg,note,exJP,exEN]=l.split("|");
+  return {id:"w"+i,cat,word,kana,romaji,en,reg,note,exJP,exEN};
+});
+const BYID = Object.fromEntries(WORDS.map(w=>[w.id,w]));
+// Study order: rotate through categories so each day mixes topics
+const ORDER = (()=>{const q={};WORDS.forEach(w=>(q[w.cat]=q[w.cat]||[]).push(w.id));
+  const seq=["mk","ex","kg","bc","rg"],out=[];let more=true;
+  while(more){more=false;for(const c of seq){if(q[c]&&q[c].length){out.push(q[c].shift());more=true}}}return out})();
+const INTERVALS=[1,2,4,7,15,30,60];
+
+// ---------- state ----------
+// On a standalone site, progress is saved in this browser. When opened inside Claude, it also syncs to the viewer's Claude account.
+const HOSTED=!!(window.claude&&window.claude.use);
+const KEY="kotoba-ledger-v1";
+const blank=()=>({goal:4,cards:{},days:{},said:{}});
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)return s}catch(e){}return null}
+let S=loadLocal()||blank();
+let ready=false,remote=null,sync="local",writing=false,dirty=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(remote)pushRemote()}
+async function pushRemote(){
+  if(writing){dirty=true;return}
+  writing=true;
+  try{do{dirty=false;await remote.set(JSON.parse(JSON.stringify(S)))}while(dirty);if(sync!=="account"){sync="account";render()}}
+  catch(e){if(sync!=="error"){sync="error";render()}}
+  finally{writing=false}
+}
+// Combine two copies of progress, keeping the furthest-along version of each word and day
+function merge(a,b){
+  const o={goal:a.goal||b.goal||4,cards:{},days:{},said:{}},ac=a.cards||{},bc=b.cards||{},ad=a.days||{},bd=b.days||{},as=a.said||{},bs=b.said||{};
+  for(const id of new Set([...Object.keys(ac),...Object.keys(bc)])){const x=ac[id],y=bc[id];o.cards[id]=!x?y:!y?x:(y.box>x.box||(y.box===x.box&&y.due>x.due))?y:x}
+  const lc=d=>d.filter(id=>o.cards[id]).length;
+  for(const d of new Set([...Object.keys(ad),...Object.keys(bd)])){const x=ad[d],y=bd[d];o.days[d]=!x?y:!y?x:lc(y)>lc(x)?y:x}
+  for(const id of new Set([...Object.keys(as),...Object.keys(bs)]))o.said[id]=Math.max(as[id]||0,bs[id]||0);
+  return JSON.parse(JSON.stringify(o));
+}
+async function boot(){
+  let done=false;
+  const finish=()=>{if(done)return;done=true;clearTimeout(timer);ready=true;render()};
+  const timer=setTimeout(finish,10000);
+  try{
+    if(!HOSTED){finish();return}
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    const id=db&&user?await user.id():null;
+    if(!id||done){finish();return}
+    const ref=db.doc("data/users/"+id+"/kotoba");
+    const snap=await ref.get();
+    if(done)return;
+    const r=snap.exists?snap.data():null;
+    S=r?merge(r,S):merge(S,blank());
+    remote=ref;sync="account";
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    finish();
+    if(!r||JSON.stringify(r)!==JSON.stringify(S))pushRemote();
+  }catch(e){finish()}
+}
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dstr(new Date());
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return dstr(d)};
+
+// Words already handed out on any day, or learned, are never picked as "new" again
+function usedIds(){const u=new Set(Object.keys(S.cards));Object.values(S.days).forEach(a=>a.forEach(id=>u.add(id)));return u}
+function fillNew(set,n){const used=usedIds();for(const id of ORDER){if(set.length>=n)break;if(!used.has(id)){set.push(id);used.add(id)}}return set}
+function todaySet(){
+  const t=today();
+  if(!S.days[t]){S.days[t]=fillNew([],S.goal);save()}
+  return S.days[t];
+}
+function setGoal(n){
+  S.goal=n;const t=today();const set=todaySet();
+  if(set.length<n)fillNew(set,n);
+  else while(set.length>n){const i=set.map(id=>!S.cards[id]).lastIndexOf(true);if(i<0)break;set.splice(i,1)}
+  if(cur>=set.length)cur=0;save();
+}
+// Words from earlier days that were never marked learned
+function unfinishedEarlier(){
+  const t=today(),inToday=new Set(todaySet()),out=[];
+  Object.keys(S.days).sort().forEach(d=>{if(d<t)S.days[d].forEach(id=>{if(!S.cards[id]&&!inToday.has(id)&&!out.includes(id))out.push(id)})});
+  return out;
+}
+const learnedCount=()=>Object.keys(S.cards).length;
+const dueIds=()=>{const t=today();return Object.keys(S.cards).filter(id=>S.cards[id].due<=t&&S.cards[id].learned<t)};
+function streak(){
+  // A day counts if its set was finished, or at least 3 words were learned that day
+  const done=d=>{const s=S.days[d];if(s&&s.length&&s.every(id=>S.cards[id]))return true;return Object.values(S.cards).filter(c=>c.learned===d).length>=3};
+  let d=today(),n=0;
+  if(!done(d))d=addDays(d,-1);
+  while(done(d)){n++;d=addDays(d,-1)}
+  return n;
+}
+
+// ---------- speech ----------
+let jaVoice=null,voicesChecked=false,slow=false;
+try{slow=localStorage.getItem(KEY+"-slow")==="1"}catch(e){}
+function pickVoice(){if(!("speechSynthesis" in window))return;const v=speechSynthesis.getVoices();if(v.length)voicesChecked=true;
+  jaVoice=v.find(x=>/^ja/i.test(x.lang)&&/google|kyoko|otoya|nanami|haruka/i.test(x.name))||v.find(x=>/^ja/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(view==="today")render()}}
+function speak(text){
+  if(!("speechSynthesis" in window)){toast("Audio isn't supported in this browser");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/・/g,"、"));
+  u.lang="ja-JP";if(jaVoice)u.voice=jaVoice;u.rate=slow?0.65:0.9;
+  speechSynthesis.speak(u);
+}
+
+// ---------- ui helpers ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ico={
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'
+};
+function wordHTML(w){
+  const showRuby=w.kana!==w.word;
+  return `<div class="word">${showRuby?`<ruby>${esc(w.word)}<rt>${esc(w.kana)}</rt></ruby>`:`<span class="plain">${esc(w.word)}</span>`}</div>
+  <div class="romaji">${esc(w.romaji)}</div>`;
+}
+function detailHTML(w,opts={}){
+  return `${opts.noMeaning?"":`<div class="meaning">${esc(w.en)}</div>`}
+  <div class="audio-row">
+    <button class="btn" data-say="${esc(w.kana)}">${ico.play} Hear word</button>
+    <button class="btn" data-say="${esc(w.exJP)}">${ico.play} Hear sentence</button>
+    <button class="btn" data-slow aria-pressed="${slow}">${slow?"Slow: on":"Slow: off"}</button>
+  </div>
+  <div class="section-l">When to use it</div>
+  <div class="context">${esc(w.note)}</div>
+  <div class="section-l">Example</div>
+  <div class="example"><div class="jp">${esc(w.exJP)}</div><div class="en">${esc(w.exEN)}</div></div>`;
+}
+function tagsHTML(w){return `<div class="tags"><span class="tag">${CATS[w.cat].name}</span><span class="tag reg">${esc(w.reg)}</span></div>`}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2200)}
+function voiceWarn(){
+  if(!("speechSynthesis" in window))return `<div class="voice-warn">This browser can't play Japanese audio. Try Chrome or Safari for pronunciation.</div>`;
+  if(voicesChecked&&!jaVoice)return `<div class="voice-warn">No Japanese voice found on this device, so audio may sound off. On iPhone: Settings › Accessibility › Spoken Content › Voices › Japanese. On Windows/Android, add Japanese text-to-speech.</div>`;
+  return "";
+}
+
+// ---------- views ----------
+let view="today",cur=0,justStamped=false;
+const rv={queue:[],i:0,shown:false,practice:false,done:0};
+function setView(v){view=v;try{localStorage.setItem(KEY+"-view",v)}catch(e){}
+  if(v==="review")startReview(false);render();window.scrollTo(0,0)}
+
+function renderToday(){
+  const set=todaySet();if(cur>=set.length)cur=0;
+  const allDone=set.length&&set.every(id=>S.cards[id]);
+  const d=new Date();const jpDate=`${d.getMonth()+1}月${d.getDate()}日`;
+  if(!set.length)return `<div class="card empty"><div class="big">全部</div><h3>You've learned every word</h3><p>All ${WORDS.length} words are in your review deck. Keep them fresh in Review.</p><button class="btn primary" data-go="review">Go to Review</button></div>`;
+  const w=BYID[set[cur]];const learned=!!S.cards[w.id];const said=Math.min(S.said[w.id]||0,3);
+  return `${syncNote()}${voiceWarn()}
+  <div class="dayhead">
+    <div><h2>Today's words</h2><div class="date">${jpDate}</div></div>
+    <div class="goal"><span>Daily goal</span><div class="seg" role="group" aria-label="Words per day">${[3,4,5].map(n=>`<button data-goal="${n}" aria-pressed="${S.goal===n}">${n}</button>`).join("")}</div></div>
+  </div>
+  ${allDone?`<div class="done-banner">${ico.check} Today's set is done. Come back tomorrow for new words.${dueIds().length?`<button class="btn" data-go="review">Review ${dueIds().length} due</button>`:""}</div>`:""}
+  ${(()=>{const u=unfinishedEarlier();return u.length?`<div class="done-banner" style="background:var(--gold-soft);color:var(--gold)">You have ${u.length} unfinished word${u.length>1?"s":""} from earlier days.<button class="btn" data-catchup>Add to today</button></div>`:""})()}
+  <div class="strip">${set.map((id,i)=>`<button class="chip-w ${S.cards[id]?"done":""} ${i===cur?"active":""}" data-pick="${i}"><span class="jp">${esc(BYID[id].word)}</span><span class="st">${S.cards[id]?"Learned":"New"}</span></button>`).join("")}</div>
+  <article class="card">
+    ${allDone?`<div class="stamp ${justStamped?"new":""}"><div>済<small>${pad(d.getMonth()+1)}.${pad(d.getDate())}</small></div></div>`:""}
+    ${tagsHTML(w)}${wordHTML(w)}${detailHTML(w)}
+    <div class="say">
+      <div class="say-l">
+        <button class="btn" data-said ${learned?"disabled":""}>${ico.mic} I said it</button>
+        <div><div class="dots">${[0,1,2].map(i=>`<i class="${i<said||learned?"on":""}"></i>`).join("")}</div><p>Listen, then say it out loud 3 times</p></div>
+      </div>
+      ${learned?`<span class="tag" style="background:var(--good-soft);color:var(--good)">Learned · in review</span>`:`<button class="btn good" data-learn ${said<3?"disabled":""}>${ico.check} Mark learned</button>`}
+    </div>
+  </article>
+  <div class="nav-row">
+    <button class="btn" data-step="-1" ${cur===0?"disabled":""}>← Previous</button>
+    <button class="btn" data-step="1" ${cur===set.length-1?"disabled":""}>Next →</button>
+  </div>`;
+}
+
+function startReview(practice){
+  let q;
+  if(practice){q=Object.keys(S.cards).sort(()=>Math.random()-.5).slice(0,10)}
+  else{q=dueIds().sort(()=>Math.random()-.5)}
+  Object.assign(rv,{queue:q,i:0,shown:false,practice,done:0});
+}
+function renderReview(){
+  if(rv.i>=rv.queue.length){
+    const n=learnedCount();
+    if(rv.done)return `<div class="card empty"><div class="big">完了</div><h3>Review finished</h3><p>You went through ${rv.done} card${rv.done>1?"s":""}. ${rv.practice?"Practice rounds don't change your schedule.":"Cards you got right will come back later; misses come back tomorrow."}</p>${n?`<button class="btn" data-practice>Practice 10 more</button>`:""}</div>`;
+    return `<div class="card empty"><div class="big">休憩</div><h3>Nothing due right now</h3><p>${n?"Words you learn come back here on a schedule: tomorrow, then 2, 4, 7, 15 days and beyond.":"Learn today's words first. They'll show up here for review starting tomorrow."}</p>${n?`<button class="btn primary" data-practice>Practice anyway</button>`:`<button class="btn primary" data-go="today">Go to Today</button>`}</div>`;
+  }
+  const w=BYID[rv.queue[rv.i]];
+  const pct=Math.round(rv.i/rv.queue.length*100);
+  return `${voiceWarn()}<div class="progressbar"><span style="width:${pct}%"></span></div>
+  <p class="count">${rv.practice?"Practice":"Review"} · card ${rv.i+1} of ${rv.queue.length}</p>
+  <article class="card">
+    ${tagsHTML(w)}
+    <div class="hint">How do you say this in Japanese? Say it out loud, then reveal.</div>
+    <div class="rev-q">${esc(w.en)}</div>
+    <div class="hint">${esc(w.exEN)}</div>
+    ${rv.shown?`<div class="reveal">${wordHTML(w)}${detailHTML(w,{noMeaning:true})}
+      <div class="rate">
+        <button class="btn again" data-rate="0">Missed it</button>
+        <button class="btn" data-rate="1">Hard</button>
+        <button class="btn good" data-rate="2">${ico.check} Got it</button>
+      </div></div>`
+    :`<div class="rate"><button class="btn primary" data-reveal>Reveal answer</button></div>`}
+  </article>`;
+}
+
+let lib={q:"",cat:"all",open:null};
+try{const v=localStorage.getItem(KEY+"-libcat");if(v)lib.cat=v}catch(e){}
+function renderLibrary(){
+  const q=lib.q.trim().toLowerCase();
+  const rows=WORDS.filter(w=>(lib.cat==="all"||w.cat===lib.cat)&&(!q||[w.word,w.kana,w.romaji,w.en].some(f=>f.toLowerCase().includes(q))));
+  return `<div class="lib-tools">
+    <input class="search" id="lib-search" type="search" placeholder="Search English, Japanese, or romaji" value="${esc(lib.q)}" aria-label="Search words">
+    <div class="filters">${[["all","All"],...Object.entries(CATS).map(([k,v])=>[k,v.name])].map(([k,n])=>`<button data-cat="${k}" aria-pressed="${lib.cat===k}">${n}</button>`).join("")}</div>
+  </div>
+  <p class="count">${rows.length} word${rows.length===1?"":"s"}</p>
+  <div class="list">${rows.map(w=>`<div class="row"><button data-open="${w.id}" aria-expanded="${lib.open===w.id}">
+      <span class="jp">${esc(w.word)}${w.kana!==w.word?`<span>${esc(w.kana)}</span>`:""}</span>
+      <span class="en">${esc(w.en)}</span>
+      ${S.cards[w.id]?`<span class="mk">Learned</span>`:""}
+    </button>${lib.open===w.id?`<div class="detail"><div class="romaji">${esc(w.romaji)}</div>${tagsHTML(w)}${detailHTML(w,{noMeaning:true})}</div>`:""}</div>`).join("")||`<div class="empty"><p>No words match "${esc(lib.q)}".</p></div>`}</div>`;
+}
+
+function renderProgress(){
+  const n=learnedCount(),due=dueIds().length;
+  const mastered=Object.values(S.cards).filter(c=>c.box>=4).length;
+  const daysLeft=Math.ceil((WORDS.length-n)/S.goal);
+  const cal=[];for(let i=27;i>=0;i--){const d=addDays(today(),-i);const s=S.days[d];cal.push(s&&s.length&&s.every(id=>S.cards[id]))}
+  return `<div class="kpis">
+    <div class="kpi"><div class="v">${streak()}</div><div class="l">Day streak</div></div>
+    <div class="kpi"><div class="v">${n}<span style="font-size:15px;color:var(--muted)">/${WORDS.length}</span></div><div class="l">Words learned</div></div>
+    <div class="kpi"><div class="v">${mastered}</div><div class="l">Solid (reviewed 4+ times)</div></div>
+    <div class="kpi"><div class="v">${due}</div><div class="l">Due for review</div></div>
+  </div>
+  <div class="cats">
+    ${Object.entries(CATS).map(([k,c])=>{const t=WORDS.filter(w=>w.cat===k).length,l=WORDS.filter(w=>w.cat===k&&S.cards[w.id]).length;
+      return `<div class="cat-row"><div class="t"><span>${c.name} <span style="font-family:var(--f-jp);color:var(--muted)">${c.jp}</span></span><span>${l}/${t}</span></div><div class="bar"><span style="width:${t?l/t*100:0}%"></span></div></div>`}).join("")}
+    <div><div class="section-l" style="margin-top:6px">Last 4 weeks</div><div class="cal" aria-label="Days completed in the last 4 weeks">${cal.map(on=>`<i class="${on?"on":""}"></i>`).join("")}</div></div>
+  </div>
+  <p class="note">At ${S.goal} words a day you'll finish all ${WORDS.length} words in about ${daysLeft} day${daysLeft===1?"":"s"}. ${sync==="account"?"Progress is saved to your Claude account, so it follows you across devices.":"Progress is saved in this browser on this device."} A day counts toward your streak when you finish the set or learn at least 3 words. <button class="linkbtn" data-reset>Reset progress</button></p>
+  <div id="reset-confirm" hidden class="voice-warn" style="margin-top:10px">Delete all progress on this device? <button class="btn again" data-reset-yes style="margin-left:8px">Yes, reset</button> <button class="btn" data-reset-no>Cancel</button></div>`;
+}
+
+function syncNote(){
+  if(sync==="account"||(!HOSTED&&sync!=="error"))return "";
+  return `<div class="voice-warn">${sync==="error"?"Your last change didn't reach your Claude account. Check your connection; it will try again on your next change.":"Progress is only saved on this device right now. Open this page while signed in to claude.ai to keep it in your account."}</div>`;
+}
+function render(){
+  if(!ready){$("#app").innerHTML=`<div class="card empty"><div class="big">…</div><h3>Loading your progress</h3><p>Getting your words and streak ready.</p></div>`;return}
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===view));
+  $("#s-streak").textContent=streak();$("#s-learned").textContent=learnedCount();$("#s-total").textContent=WORDS.length;
+  const sy=$("#s-sync");sy.hidden=false;
+  sy.textContent=sync==="account"?"✓ Saved to account":sync==="error"?"Not saved":HOSTED?"This device only":"Saved on this device";
+  sy.style.color=sync==="account"?"var(--good)":(sync==="error"||HOSTED)?"var(--again)":"var(--muted)";
+  const due=dueIds().length;const bd=$("#due-badge");bd.hidden=!due;bd.textContent=due;
+  const app=$("#app");
+  app.innerHTML=view==="today"?renderToday():view==="review"?renderReview():view==="library"?renderLibrary():renderProgress();
+  justStamped=false;
+}
+
+// ---------- events ----------
+document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(b)setView(b.dataset.view)});
+$("#app").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.say!==undefined){speak(d.say);return}
+  if(d.slow!==undefined){slow=!slow;try{localStorage.setItem(KEY+"-slow",slow?"1":"0")}catch(x){}render();return}
+  if(d.goal){setGoal(+d.goal);render();return}
+  if(d.catchup!==undefined){const set=todaySet(),u=unfinishedEarlier();set.push(...u);cur=set.length-u.length;save();toast(`Added ${u.length} word${u.length>1?"s":""} to today`);render();return}
+  if(d.pick){cur=+d.pick;render();return}
+  if(d.step){cur+=+d.step;render();return}
+  if(d.go){setView(d.go);return}
+  if(d.said!==undefined){const id=todaySet()[cur];S.said[id]=Math.min((S.said[id]||0)+1,3);save();speak(BYID[id].kana);render();return}
+  if(d.learn!==undefined){
+    const set=todaySet(),id=set[cur],t=today();
+    S.cards[id]={box:0,due:addDays(t,1),learned:t};save();
+    if(set.every(x=>S.cards[x])){justStamped=true;toast("今日の単語、完了！ Today's set is done")}
+    else{const nx=set.findIndex(x=>!S.cards[x]);if(nx>=0)cur=nx;toast("Learned. It'll come back in Review tomorrow")}
+    render();return}
+  if(d.reveal!==undefined){rv.shown=true;render();speak(BYID[rv.queue[rv.i]].kana);return}
+  if(d.rate){
+    const id=rv.queue[rv.i],r=+d.rate,c=S.cards[id];
+    if(!rv.practice&&c){const t=today();
+      if(r===0){c.box=0;c.due=addDays(t,1)}
+      else if(r===1){c.due=addDays(t,Math.max(1,Math.round(INTERVALS[c.box]/2)))}
+      else{c.box=Math.min(c.box+1,INTERVALS.length-1);c.due=addDays(t,INTERVALS[c.box])}
+      c.learned=c.learned||t;save()}
+    rv.i++;rv.done++;rv.shown=false;render();return}
+  if(d.practice!==undefined){startReview(true);render();return}
+  if(d.cat){lib.cat=d.cat;try{localStorage.setItem(KEY+"-libcat",d.cat)}catch(x){}render();return}
+  if(d.open){lib.open=lib.open===d.open?null:d.open;render();return}
+  if(d.reset!==undefined){$("#reset-confirm").hidden=false;return}
+  if(d.resetNo!==undefined){$("#reset-confirm").hidden=true;return}
+  if(d.resetYes!==undefined){S={goal:S.goal,cards:{},days:{},said:{}};save();cur=0;toast("Progress reset");render();return}
+});
+$("#app").addEventListener("input",e=>{if(e.target.id==="lib-search"){lib.q=e.target.value;const pos=e.target.selectionStart;render();const s=$("#lib-search");s.focus();try{s.setSelectionRange(pos,pos)}catch(x){}}});
+
+try{const v=localStorage.getItem(KEY+"-view");if(["today","review","library","progress"].includes(v))view=v}catch(e){}
+if(view==="review")startReview(false);
+render();
+boot();
+// A Home Screen app often resumes without reloading, so check the date whenever it comes back
+let shownDay=today();
+function checkDay(){if(today()===shownDay)return;shownDay=today();cur=0;if(view==="review")startReview(false);render()}
+// When the app comes back, pull the latest record from the account (another device may have changed it)
+let pulling=false;
+async function pullRemote(){
+  if(!remote||pulling||writing)return;pulling=true;
+  try{const snap=await remote.get();if(snap.exists){const m=merge(snap.data(),S);const changed=JSON.stringify(m)!==JSON.stringify(S);S=m;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(changed){if(cur>=todaySet().length)cur=0;render()}}}
+  catch(e){}finally{pulling=false}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){checkDay();pullRemote()}});
+window.addEventListener("focus",checkDay);
+window.addEventListener("pageshow",checkDay);
+setInterval(checkDay,60000);
+</script>
+
+</body>
+</html>
